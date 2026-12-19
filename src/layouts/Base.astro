@@ -46,6 +46,7 @@ const canonical = new URL(path, Astro.site);
           <span class="mono" aria-hidden="true">M</span>
           <span>bhargav</span>
         </a>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Open to work</p>
         <nav class="nav">
           {nav.map((n) => (
             <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
@@ -61,6 +62,15 @@ const canonical = new URL(path, Astro.site);
       </aside>
       <main><slot /></main>
     </div>
+    <script is:inline>
+      document.addEventListener('pointermove', function (e) {
+        var t = e.target.closest && e.target.closest('.tile');
+        if (!t) return;
+        var r = t.getBoundingClientRect();
+        t.style.setProperty('--x', (e.clientX - r.left) + 'px');
+        t.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      });
+    </script>
     <script is:inline>
       document.getElementById('theme-toggle').addEventListener('click', function () {
         var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';

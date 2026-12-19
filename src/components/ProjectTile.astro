@@ -4,12 +4,12 @@ import type { Project } from '../data/projects';
 const { p } = Astro.props as { p: Project };
 const href = p.post ?? GITHUB + p.repo;
 const external = !p.post;
+const tones: Record<string, string> = { 'Deep Learning': 'dl', 'Machine Learning': 'ml', 'Computer Vision': 'cv', 'Full Stack': 'fs', 'Embedded': 'em' };
 ---
-<a class="tile project" href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+<a class={`tile project tone-${tones[p.tag] ?? 'dl'}`} href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
   <svg class="tile-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" set:html={icons[p.icon]} />
   <span class="tile-tag">{p.tag}</span>
   <h3>{p.title}</h3>
   <p>{p.desc}</p>
-  <span class="tile-go" aria-hidden="true">{p.post ? '↗' : '↗'}</span>
-  <span class="tile-note">{p.post ? 'write-up' : 'code on GitHub'}</span>
+  <span class="tile-go" aria-hidden="true">↗</span>
 </a>

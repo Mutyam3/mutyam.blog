@@ -5,18 +5,23 @@ import { getCollection } from 'astro:content';
 import { projects, GITHUB } from '../data/projects';
 const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const latest = posts[0];
-const stack = ['scikit-learn', 'XGBoost', 'LightGBM', 'TensorFlow', 'PyTorch', 'YOLOv4', 'OpenCV', 'React', 'Node.js', 'MongoDB', 'Flask', 'Raspberry Pi', 'CAN bus'];
+const rowA = ['scikit-learn', 'XGBoost', 'LightGBM', 'TensorFlow', 'PyTorch', 'YOLOv4', 'OpenCV'];
+const rowB = ['React', 'Node.js', 'Express', 'MongoDB', 'Flask', 'Raspberry Pi', 'CAN bus'];
 ---
 <Base>
   <section class="bento">
-    <div class="tile intro span2">
-      <div class="row">
-        <div class="face" aria-hidden="true"></div>
-        <div class="bubble">
-          <p>Hey, I'm Bhargav, a machine learning and full-stack engineer based in Hyderabad.</p>
-          <p>I build models and the applications around them: deep learning for computer vision, classical ML for security, and MERN apps. I'm open to roles. Have a look at the <a href="/projects/">work</a> or say hello on <a href={GITHUB} target="_blank" rel="noopener">GitHub</a>.</p>
+    <div class="tile hero-tile span4">
+      <div class="hero-copy">
+        <p class="eyebrow">Mutyam Bhargav Reddy · Hyderabad</p>
+        <h1>I build <mark>machine-learning</mark> systems and the applications around them.</h1>
+        <p class="sub">Deep learning for computer vision, classical ML for security, and MERN apps that put models in front of users.</p>
+        <div class="btns">
+          <a class="btn primary" href="/about/#contact">Work with me</a>
+          <a class="btn" href="/projects/">See my work</a>
+          <a class="btn" href={GITHUB} target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
+      <div class="face-wrap" aria-hidden="true"><div class="face big"></div></div>
     </div>
 
     {latest && (
@@ -29,17 +34,16 @@ const stack = ['scikit-learn', 'XGBoost', 'LightGBM', 'TensorFlow', 'PyTorch', '
       </a>
     )}
 
-    <div class="tile skills-tile span2">
-      <h2>What I work with</h2>
-      <div class="chips">{stack.map((s) => <span>{s}</span>)}</div>
-    </div>
-
     <a class="tile hire-tile span2" href="/about/#contact">
-      <span class="tile-tag">Available</span>
-      <h2>Looking for a machine learning, computer vision or full-stack role?</h2>
-      <p>Let's talk.</p>
+      <span class="tile-tag">Available for roles</span>
+      <h2>Machine learning, computer vision or full-stack? Let's talk.</h2>
       <span class="tile-go" aria-hidden="true">↗</span>
     </a>
+
+    <div class="tile marquee-tile span4" aria-label="Tools I work with">
+      <div class="marquee"><div class="track">{[...rowA, ...rowA].map((s) => <span>{s}</span>)}</div></div>
+      <div class="marquee rev"><div class="track">{[...rowB, ...rowB].map((s) => <span>{s}</span>)}</div></div>
+    </div>
 
     {projects.map((p) => <ProjectTile p={p} />)}
 
