@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Georgia, serif" role="img" aria-label="Architecture of the two-node Pac-Man system linked by CAN">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a6f66"/></marker></defs>
+<rect width="900" height="520" fill="none"/>
+<text x="20" y="22" font-size="13" font-weight="700" fill="#b4561b">MAIN NODE</text>
+<rect x="20" y="40" width="150" height="56" rx="8" fill="#f1e8dc" stroke="#b4561b" stroke-width="1.5"/><text x="95" y="62" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">Player 1</text><text x="95" y="79" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">controller</text>
+<line x1="170" y1="68" x2="210" y2="68" stroke="#7a6f66" stroke-width="2" marker-end="url(#a)"/>
+<rect x="210" y="40" width="170" height="56" rx="8" fill="#f1e8dc" stroke="#b4561b" stroke-width="1.5"/><text x="295" y="62" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">ADS1115 (I²C)</text><text x="295" y="79" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">+ GPIO switches</text>
+<line x1="380" y1="68" x2="420" y2="68" stroke="#7a6f66" stroke-width="2" marker-end="url(#a)"/>
+<rect x="420" y="30" width="300" height="150" rx="8" fill="#fbe9d6" stroke="#b4561b" stroke-width="1.5"/><text x="570" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#2b2622">Raspberry Pi 1 B+</text><text x="570" y="69" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">main2.py: game loop and state machine</text><text x="570" y="86" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">session_manager.py: records</text><text x="570" y="103" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">board_stats.py: local metrics</text><text x="570" y="120" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">export_manager.py: USB export</text>
+<line x1="720" y1="68" x2="760" y2="68" stroke="#7a6f66" stroke-width="2" marker-end="url(#a)"/><text x="728" y="58" font-size="11.5" fill="#7a6f66">SPI</text>
+<rect x="760" y="40" width="120" height="56" rx="8" fill="#f1e8dc" stroke="#b4561b" stroke-width="1.5"/><text x="820" y="62" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">3.5" display</text><text x="820" y="79" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">480 × 320</text>
+<line x1="720" y1="150" x2="760" y2="150" stroke="#7a6f66" stroke-width="2" marker-end="url(#a)"/>
+<rect x="760" y="125" width="120" height="50" rx="8" fill="#f1e8dc" stroke="#b4561b" stroke-width="1.5"/><text x="820" y="147" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">USB drive</text><text x="820" y="164" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">JSON export</text>
+<line x1="570" y1="180" x2="570" y2="230" stroke="#7a6f66" stroke-width="2" marker-end="url(#a)"/><text x="578" y="210" font-size="11.5" fill="#7a6f66">SPI</text>
+<rect x="470" y="230" width="200" height="46" rx="8" fill="#e6efe3" stroke="#4f7a43" stroke-width="1.5"/><text x="570" y="252" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">CAN module</text><text x="570" y="269" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">MCP2515 + TJA1050</text>
+<line x1="570" y1="276" x2="570" y2="334" stroke="#4f7a43" stroke-width="4"/>
+<text x="585" y="296" font-size="12" fill="#2b2622">CAN_H / CAN_L, 120 Ω termination</text>
+<text x="585" y="313" font-size="12" fill="#2b2622">0x100 input every 50 ms</text>
+<text x="585" y="330" font-size="12" fill="#2b2622">0x200 telemetry every 3 s</text>
+<rect x="470" y="334" width="200" height="46" rx="8" fill="#e6efe3" stroke="#4f7a43" stroke-width="1.5"/><text x="570" y="356" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">CAN module</text><text x="570" y="373" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">MCP2515 + TJA1050</text>
+<line x1="570" y1="380" x2="570" y2="424" stroke="#7a6f66" stroke-width="2" marker-end="url(#a)"/><text x="578" y="408" font-size="11.5" fill="#7a6f66">SPI</text>
+<text x="20" y="418" font-size="13" font-weight="700" fill="#b4561b">REMOTE NODE</text>
+<rect x="420" y="424" width="300" height="80" rx="8" fill="#fbe9d6" stroke="#b4561b" stroke-width="1.5"/><text x="570" y="446" text-anchor="middle" font-size="14" font-weight="700" fill="#2b2622">Raspberry Pi 1 B+</text><text x="570" y="463" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">secondnode.py: reads controller,</text><text x="570" y="480" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">sends input and metrics over CAN</text>
+<line x1="380" y1="464" x2="420" y2="464" stroke="#7a6f66" stroke-width="2" marker-end="url(#a)"/>
+<rect x="210" y="436" width="170" height="56" rx="8" fill="#f1e8dc" stroke="#b4561b" stroke-width="1.5"/><text x="295" y="458" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">ADS1115 (I²C)</text><text x="295" y="475" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">+ GPIO switches</text>
+<line x1="170" y1="464" x2="210" y2="464" stroke="#7a6f66" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="436" width="150" height="56" rx="8" fill="#f1e8dc" stroke="#b4561b" stroke-width="1.5"/><text x="95" y="458" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">Player 2</text><text x="95" y="475" text-anchor="middle" font-size="12.5" font-weight="400" fill="#2b2622">controller</text>
+</svg>

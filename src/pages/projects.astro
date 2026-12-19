@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import { projects } from '../data/projects';
+---
+<Base title="work" description="Selected machine learning, deep learning and full-stack projects by Mutyam Bhargav Reddy">
+  <div class="page-head">
+    <h1>Work</h1>
+    <p>Selected projects. Each tile opens the code on GitHub, or the write-up where there is one.</p>
+  </div>
+  <section class="bento three">
+    {projects.map((p) => <ProjectTile p={p} />)}
+  </section>
+</Base>

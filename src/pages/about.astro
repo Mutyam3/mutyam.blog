@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+import { projects, GITHUB } from '../data/projects';
+const skills = [
+  ['Machine learning', ['scikit-learn', 'XGBoost', 'LightGBM', 'feature selection', 'stacking and voting ensembles', 'model evaluation']],
+  ['Deep learning', ['TensorFlow / Keras', 'PyTorch', 'CNNs', 'YOLOv4', 'TensorFlow Lite', 'ONNX']],
+  ['Computer vision', ['OpenCV', 'image classification', 'object detection', 'live video streaming']],
+  ['Data', ['Python', 'pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'data auditing', 'leakage-aware splits']],
+  ['Full stack', ['React', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'REST APIs', 'JWT', 'Flask', 'SQLite']],
+  ['Embedded', ['Raspberry Pi', 'CAN bus', 'SocketCAN', 'I²C and SPI', 'Pygame']],
+];
+---
+<Base title="about" description="About Mutyam Bhargav Reddy, machine learning and full-stack engineer">
+  <div class="page-head">
+    <h1>About</h1>
+  </div>
+
+  <section class="bento auto">
+    <div class="tile intro span2 tall">
+      <div class="row">
+        <div class="face" aria-hidden="true"></div>
+        <div class="bubble">
+          <p>I'm <strong>{SITE.title}</strong>, a machine learning and full-stack engineer based in {SITE.location}.</p>
+          <p>I build models and the applications that put them in front of users: deep learning and computer vision, classical machine learning for security, and MERN web apps.</p>
+          <p>I care about how a result is evaluated, not only how it scores. In the plant disease project, for example, we audited the data for duplicates, split by source image to avoid leakage, and compared the model against a majority-class baseline.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tile span2 tall focus">
+      <span class="tile-tag">Currently looking for</span>
+      <ul>
+        <li>Machine learning and deep learning roles</li>
+        <li>Computer vision roles</li>
+        <li>Full-stack development roles</li>
+      </ul>
+      <a class="inline" href="#contact">How to reach me ↓</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">What I work with</h2>
+  <section class="bento auto three">
+    {skills.map(([k, items]) => (
+      <div class="tile skills-tile">
+        <h3>{k}</h3>
+        <div class="chips">{(items as string[]).map((s) => <span>{s}</span>)}</div>
+      </div>
+    ))}
+  </section>
+
+  <h2 class="section-title">Selected work</h2>
+  <ul class="work-list">
+    {projects.map((p) => (
+      <li>
+        <a href={p.post ?? GITHUB + p.repo} {...(p.post ? {} : { target: '_blank', rel: 'noopener' })}>
+          <span class="wl-title">{p.title}</span>
+          <span class="wl-desc">{p.desc}</span>
+          <span class="wl-tag">{p.tag}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2 class="section-title" id="contact">Work with me</h2>
+  <section class="bento auto">
+    <a class="tile hire-tile spanall" href={SITE.github} target="_blank" rel="noopener">
+      <span class="tile-tag">Get in touch</span>
+      <h2>The best way to reach me today is GitHub.</h2>
+      <p>All of the code behind this work lives there.</p>
+      <span class="tile-go" aria-hidden="true">↗</span>
+    </a>
+  </section>
+</Base>

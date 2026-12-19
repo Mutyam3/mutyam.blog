@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getCollection } from 'astro:content';
+import { slugify } from '../../utils';
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag: slugify(tag) },
+    props: { name: tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+const { name, posts } = Astro.props;
+---
+<Base title={name}>
+  <div class="page-head"><h1>{name}</h1></div>
+  <PostList posts={posts} />
+</Base>

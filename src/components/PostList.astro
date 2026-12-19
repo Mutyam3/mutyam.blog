@@ -1,0 +1,17 @@
+---
+import { slugify } from '../utils';
+const { posts } = Astro.props;
+const fmt = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+<ul class="post-list">
+  {posts.map((p) => (
+    <li>
+      <h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2>
+      <div class="meta">
+        {fmt(p.data.date)} ·
+        {p.data.tags.map((t) => <a class="tag" href={`/tags/${slugify(t)}/`}>{t}</a>)}
+      </div>
+      <p>{p.data.description}</p>
+    </li>
+  ))}
+</ul>
