@@ -18,7 +18,11 @@ My assigned part was the software and function architecture and the project plan
 
 ## Architecture
 
-![Architecture of the two-node system: a main Raspberry Pi with display, USB export and a CAN module, linked over CAN to a remote Raspberry Pi that reads player two's controller](/images/edge-architecture.svg)
+<figure class="diagram">
+  <img class="for-light" src="/images/edge-architecture-light.svg" alt="Architecture of the two-node system: a main Raspberry Pi with display, USB export and a CAN module, linked over CAN to a remote Raspberry Pi that reads player two's controller" />
+  <img class="for-dark" src="/images/edge-architecture-dark.svg" alt="" aria-hidden="true" />
+  <figcaption>The main node holds all game state. The remote node only samples its controller and reports metrics.</figcaption>
+</figure>
 
 The key decision is that **only the main node holds state**. The maze, positions, ghosts, scores, lives and the session record all live on the main Pi. The remote Pi never simulates anything. It samples its controller and reports what it saw, so there is no state to synchronise and nothing to reconcile if a frame is late.
 
