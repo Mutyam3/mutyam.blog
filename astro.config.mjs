@@ -5,7 +5,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
-  site: 'https://blogmutyam.com',
+  site: 'https://mutyam.blog',
   integrations: [sitemap()],
   markdown: {
     processor: unified({
